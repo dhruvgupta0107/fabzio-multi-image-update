@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <meta name="description" content="Discover custom 3D printed decor, gifts, keychains and accessories from Fabzio 3D." />
+  <title>Fabzio 3D — Made to be yours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+  <script type="importmap">
+    {"imports":{"@supabase/supabase-js":"https://esm.sh/@supabase/supabase-js@2"}}
+  </script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Thoughtful prints. Made just for you. <a href="#collection">Explore the collection <span aria-hidden="true">↗</span></a></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fabzio 3D home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">fabzio<span>3D</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#collection">Collection</a>
+      <a href="#about">Our approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="admin-trigger" id="adminOpen" type="button"><span class="admin-icon">⌘</span> Manage products</button>
+      <a class="button button-dark button-small" id="headerWhatsapp" href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener">WhatsApp us <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CUSTOM 3D PRINTED GOODS <span class="eyebrow-dot">✳</span></div>
+        <h1>Small ideas.<br /><em>Big</em> personality.</h1>
+        <p class="hero-description">Useful little things, thoughtful gifts and decor with a twist. Designed with imagination, made layer by layer.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#collection">Explore the collection <span>↓</span></a>
+          <a class="text-link" href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener">Have a custom idea? <span>↗</span></a>
+        </div>
+        <div class="hero-footnote"><span class="tiny-spark">✳</span> Made to order <span class="footnote-divider"></span> Made with care in India</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract sculptural 3D printed objects">
+        <div class="art-sticker">DESIGNED<br />TO MAKE<br /><b>YOU SMILE.</b></div>
+        <div class="art-sun"></div>
+        <div class="art-platform platform-back"></div>
+        <div class="art-vase"><div class="vase-neck"></div><div class="vase-body"></div><div class="vase-shadow"></div></div>
+        <div class="art-arch"><div class="arch-hole"></div></div>
+        <div class="art-stack"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="art-platform platform-front"></div>
+        <div class="art-caption"><span>01 / 03</span><span>OBJECTS WITH CHARACTER</span></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="value-strip wrap" aria-label="Our promises">
+      <div class="value-item"><span class="value-icon">✳</span><div><b>Made to order</b><small>Printed when you order</small></div></div>
+      <div class="value-item"><span class="value-icon">⌁</span><div><b>Custom colours</b><small>Make it your own</small></div></div>
+      <div class="value-item"><span class="value-icon">♡</span><div><b>Made with care</b><small>Details matter to us</small></div></div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div><h2>A little something<br /><em>for every corner.</em></h2></div>
+          <p>From desk essentials to keepsakes worth holding on to. Find a favourite, or dream up something of your own.</p>
+        </div>
+        <div class="collection-toolbar">
+          <div class="filter-list" id="categoryFilters" aria-label="Filter products">
+            <button class="filter-chip active" data-category="All" type="button">All items <span id="allCount">0</span></button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Find your thing" aria-label="Search products" /><kbd>⌘ K</kbd></label>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <div class="catalog-loading"><span class="loader"></span><span>Gathering the good stuff...</span></div>
+        </div>
+        <div class="catalog-note" id="catalogNote">Every piece is made to order. Colours and small details may vary slightly from the pictures.</div>
+      </div>
+    </section>
+
+    <section class="custom-banner wrap" id="about">
+      <div class="custom-art" aria-hidden="true"><div class="custom-ring"></div><div class="custom-cube"></div><div class="custom-tile">F<span>3D</span></div></div>
+      <div class="custom-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> GOT AN IDEA?</div><h2>Your idea.<br /><em>Our next print.</em></h2><p>A name, a keepsake, a desk upgrade or something that doesn't exist yet. Tell us what you're imagining and let's make it real.</p><a class="button button-cream" href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener">Let's make it happen <span>↗</span></a></div>
+      <div class="banner-number">02<span>/</span>03</div>
+    </section>
+
+    <section class="closing-note wrap" id="contact"><span class="closing-spark">✳</span><p>Good things take shape<br /><em>one layer at a time.</em></p><a href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener" class="round-arrow" aria-label="Contact Fabzio on WhatsApp">↗</a></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">fabzio<span>3D</span></span></a><p>Turning ideas into reality.</p><div class="footer-links"><a href="#collection">Shop</a><a href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener">WhatsApp ↗</a></div><small>© <span id="year"></span> Fabzio 3D. Made with imagination.</small></div>
+  </footer>
+
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+      <button class="modal-close" type="button" data-close="productModal" aria-label="Close">×</button>
+      <div class="modal-product-image" id="modalProductImage"></div>
+      <div class="modal-product-info"><span class="product-category" id="modalProductCategory"></span><h2 id="modalProductName"></h2><div class="modal-price" id="modalProductPrice"></div><p id="modalProductDescription"></p><a class="button button-dark modal-order" id="modalOrder" href="https://tinyurl.com/8fjr29ct" target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a><small>We'll confirm availability and details with you on WhatsApp.</small></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop admin-backdrop" id="adminModal" hidden>
+    <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR STOREFRONT</div><h2 id="adminTitle">Product manager</h2></div><button class="modal-close admin-close" type="button" data-close="adminModal" aria-label="Close">×</button></div>
+      <div id="adminSetupNotice" class="setup-notice" hidden><b>One-time setup needed</b><p>Add your Supabase project URL and public anon key in <code>config.js</code>, then run <code>supabase/schema.sql</code> in the Supabase SQL Editor. See the included README for the steps. The public website can be viewed now, but product management needs this connection.</p></div>
+      <form id="loginForm" class="login-form" hidden>
+        <p class="admin-intro">Sign in to add products, update prices and upload new photos.</p>
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com" /></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password" /></label>
+        <button class="button button-dark" type="submit">Sign in <span>↗</span></button><p class="form-message" id="loginMessage" role="status"></p>
+      </form>
+      <div id="adminDashboard" hidden>
+        <div class="admin-toolbar"><div><span class="signed-in-label"><span class="online-dot"></span> Signed in</span><p class="admin-intro">Your catalogue, all in one place.</p></div><button class="button button-outline button-small" id="signOut" type="button">Sign out</button></div>
+        <div class="admin-columns">
+          <form class="product-form" id="productForm">
+            <div class="form-heading"><h3 id="productFormTitle">Add a product</h3><button class="reset-link" type="button" id="resetProductForm" hidden>Cancel edit</button></div>
+            <input type="hidden" id="editProductId" />
+            <label>Product name<input id="productName" maxlength="90" required placeholder="e.g. Personalised name keychain" /></label>
+            <div class="form-row"><label>Price (₹)<input id="productPrice" type="number" min="0" step="1" required placeholder="299" /></label><label>Category<input id="productCategory" maxlength="32" required list="categorySuggestions" placeholder="Keychains" /><datalist id="categorySuggestions"><option>Home Décor</option><option>Keychains</option><option>Gifts</option><option>Accessories</option><option>Gaming</option><option>Custom Prints</option></datalist></label></div>
+            <label>Description<textarea id="productDescription" rows="3" maxlength="500" placeholder="A few details about this product..."></textarea></label>
+            <label class="upload-label" for="productImage"><span class="upload-preview" id="uploadPreview"><span class="upload-plus">＋</span><span>Upload product photos</span><small>Select up to 8 JPG, PNG or WEBP images · max 5 MB each</small></span><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label>
+            <div class="form-checks"><label class="check-label"><input id="productFeatured" type="checkbox" /> Feature this product</label><label class="check-label"><input id="productAvailable" type="checkbox" checked /> Visible in store</label></div>
+            <button class="button button-dark save-product" type="submit" id="saveProduct">Save product <span>↗</span></button><p class="form-message" id="productMessage" role="status"></p>
+          </form>
+          <div class="admin-products"><div class="admin-list-heading"><h3>Your products</h3><span id="adminProductCount">0 items</span></div><div class="admin-product-list" id="adminProductList"><div class="admin-empty">Your products will appear here.</div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
